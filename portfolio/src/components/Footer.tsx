@@ -1,7 +1,7 @@
 "use client";
 
 import { profile } from "@/lib/data";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import CopyEmailButton from "./CopyEmailButton";
 import Reveal from "./Reveal";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
@@ -27,13 +27,6 @@ export default function Footer() {
             >
               <Mail className="h-4 w-4 text-cyan" />
               {profile.email}
-            </a>
-            <a
-              href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 transition hover:text-white"
-            >
-              <Phone className="h-4 w-4 text-cyan" />
-              {profile.phone}
             </a>
             <p className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-cyan" />

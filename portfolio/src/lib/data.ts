@@ -10,10 +10,9 @@ export const profile = {
     "MSc Artificial Intelligence candidate at Teesside University with commercial experience building RAG pipelines, enterprise Azure AI integrations, and PyTorch deep learning systems.",
   status: "Available for UK AI Engineer Roles • MSc AI (Jan 2027)",
   email: "sainithinbattu166@gmail.com",
-  phone: "+44 7553 419835",
   location: "Middlesbrough, UK",
   openness: "Open to Hybrid in London, Manchester & Leeds",
-  github: "https://github.com/snscnithin",
+  github: "https://github.com/sai-nithin-battu",
   linkedin: "https://www.linkedin.com/in/sai-nithin-battu-3818992b2",
   cvPath: "/cv.pdf",
 } as const;
@@ -34,7 +33,7 @@ export const projects: Project[] = [
     ],
     focus:
       "Model fine-tuning, cross-dataset generalisation, rigorous evaluation metrics, and Responsible AI governance",
-    github: "https://github.com/snscnithin/MSc-Deepfake-Detection",
+    github: "https://github.com/sai-nithin-battu/MSc-Deepfake-Detection",
     featured: true,
     status: "research",
     problem:
