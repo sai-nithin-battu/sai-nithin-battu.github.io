@@ -19,6 +19,7 @@ export type ExperienceRole = {
   company: string;
   period: string;
   location: string;
+  summary?: string;
   bullets: string[];
 };
 

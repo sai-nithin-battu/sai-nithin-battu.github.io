@@ -31,6 +31,11 @@ export default function Experience() {
                   {role.company}{" "}
                   <span className="text-white/30">|</span> {role.location}
                 </p>
+                {role.summary ? (
+                  <p className="mt-3 text-sm leading-7 text-muted">
+                    {role.summary}
+                  </p>
+                ) : null}
                 <ul className="mt-4 space-y-2.5">
                   {role.bullets.map((bullet) => (
                     <li

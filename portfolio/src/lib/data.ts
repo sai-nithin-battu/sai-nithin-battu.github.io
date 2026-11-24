@@ -95,24 +95,27 @@ export const projects: Project[] = [
 
 export const experience: ExperienceRole[] = [
   {
-    title: "AI Developer & Generalist",
-    company: "Claro Software Solutions",
-    period: "Jan 2024 – Dec 2024",
-    location: "Hyderabad, India",
+    title: "AI Developer & Generalist (Full-time)",
+    company: "Claro Soft Solutions",
+    period: "Dec 2023 – Dec 2024",
+    location: "Hyderabad, Telangana, India (On-site)",
+    summary:
+      "Built AI application prototypes and RAG pipelines on the Microsoft Azure stack.",
     bullets: [
-      "Designed and delivered end-to-end AI applications in Python using Streamlit and Gradio to accelerate proof-of-concept delivery.",
-      "Integrated scalable AI capabilities across Microsoft Azure (Azure OpenAI Service, Microsoft Graph, Power Platform, and Dynamics 365).",
-      "Engineered and refined RAG pipelines with LangChain, LlamaIndex, and vector embeddings, improving response relevance through chunking optimisation and prompt guardrails.",
-      "Partnered with data scientists, product teams, and domain experts to deploy and monitor secure production AI workflows.",
+      "Developed 3 AI application prototypes in Python, pairing backend LLM workflows with Streamlit and Gradio interfaces, and prepared 2 of them for deployment.",
+      "Built a RAG pipeline (LangChain, LlamaIndex, vector embeddings) over 500+ pages of documentation and evaluated it with 100 test prompts across several prompt configurations.",
+      "Integrated 2 LLM endpoints into application workflows with Azure OpenAI Service, Microsoft Graph, Power Platform, and Dynamics 365.",
+      "Compared 3 model configurations on precision, recall, and F1-score, and measured average response latency across 100 test requests.",
+      "Worked with data scientists, product teams, and domain experts to turn business requirements into AI solutions, and monitored live systems for stability, security, and output quality.",
     ],
   },
   {
-    title: "AI Intern",
-    company: "Claro Software Solutions",
+    title: "Artificial Intelligence Intern (Internship)",
+    company: "Claro Soft Solutions",
     period: "Aug 2023 – Dec 2023",
-    location: "Hyderabad, India",
+    location: "Hyderabad, Telangana, India (On-site)",
     bullets: [
-      "Built foundational LLM prototypes, data preprocessing pipelines, and internal evaluation workflows in Python.",
+      "Cleaned and preprocessed a 5,000-record dataset, tested 3 machine learning algorithms against 4 evaluation metrics, and ran 5 feasibility experiments with emerging AI tools.",
     ],
   },
 ];

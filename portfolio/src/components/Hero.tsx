@@ -25,8 +25,8 @@ const highlights = [
     icon: Cloud,
   },
   {
-    value: "4",
-    label: "AI Apps Built",
+    value: "3",
+    label: "AI Prototypes",
     icon: Layers,
   },
 ] as const;
