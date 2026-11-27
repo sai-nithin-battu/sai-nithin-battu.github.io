@@ -45,27 +45,29 @@ export const projects: Project[] = [
   },
   {
     id: "careero",
-    title: "Careero",
+    title: "Careero — AI Career Guidance & Mentorship Platform",
     tag: "Generative AI • Full-Stack Product",
     summary:
-      'AI-powered career guidance web platform for students featuring "Bramhi", a persona-driven bilingual AI mentor delivering personalised career blueprints, matched stories, and audio narration.',
+      "Full-stack AI career guidance web application built with FastAPI, Google Gemini API, Google OAuth 2.0, and SQLite to help secondary and undergraduate students explore career pathways independently. Features a culturally grounded AI mentor (Bramhi), a struggle-to-story matcher with multi-voice audio narration, and sample student profiles alongside a recruiter/school access code gate.",
     stack: [
-      "Google Gemini API",
+      "FastAPI",
       "Python",
-      "Streamlit",
-      "Prompt Engineering",
-      "Audio Narration",
+      "Google Gemini API",
+      "Google OAuth 2.0",
+      "SQLite",
+      "Vercel",
     ],
     focus:
-      "Conversational UX, structured LLM outputs, rapid prototyping, and product-led AI engineering",
-    live: "https://careero.in",
+      "Conversational UX, structured LLM outputs, OAuth, and full-stack product engineering",
+    github: "https://github.com/sai-nithin-battu/Careero",
+    live: "https://careero-in.vercel.app/",
     status: "live",
     problem:
-      "Students are asked to make high-stakes career decisions with generic advice and unstructured chatbots. They need a mentor that can listen in their language, return a concrete blueprint, and make the guidance feel human — not a wall of undifferentiated LLM text.",
+      "Secondary and undergraduate students are asked to make high-stakes career decisions with generic advice and unstructured chatbots. They need a culturally grounded mentor that can map pathways independently, return a concrete blueprint, and make the guidance feel human — not a wall of undifferentiated LLM text.",
     architecture:
-      "Careero centres on Bramhi, a persona-driven bilingual mentor powered by the Google Gemini API. Prompt contracts force structured outputs (career blueprints, matched stories) which a Streamlit product surface renders as a conversational UX, with audio narration so guidance can be heard as well as read. The stack is deliberately thin so product iteration stays faster than the model layer.",
+      "Careero is a full-stack FastAPI application on Vercel, using the Google Gemini API, Google OAuth 2.0, and SQLite. Bramhi, a culturally grounded AI mentor, returns structured career guidance; a struggle-to-story matcher adds multi-voice audio narration. Sample student profiles sit alongside a recruiter/school access-code gate so guests can explore the product while quota-controlled sessions reach the live mentor.",
     evaluation:
-      "Success is judged by conversational quality, schema reliability of structured outputs, and how quickly a prototype becomes a usable product. Guardrails in the prompt layer reduce drift and unsafe advice, while rapid prototyping keeps evaluation close to real student behaviour rather than isolated playground prompts.",
+      "Success is judged by conversational quality, schema reliability of structured outputs, and whether students can explore pathways without a recruiter standing over them. Google OAuth and the access-code gate bound cost and abuse, while the Vercel deployment keeps the product reachable for school and recruiter previews.",
   },
   {
     id: "audit-agents",

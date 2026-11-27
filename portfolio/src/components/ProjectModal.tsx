@@ -112,24 +112,28 @@ export default function ProjectModal({
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={project.github ?? "#"}
-                target={project.github ? "_blank" : undefined}
-                rel={project.github ? "noopener noreferrer" : undefined}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-white transition hover:border-cyan/40"
-              >
-                <GitHubIcon className="h-4 w-4" />
-                GitHub
-              </a>
-              <a
-                href={project.live ?? "#"}
-                target={project.live ? "_blank" : undefined}
-                rel={project.live ? "noopener noreferrer" : undefined}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-obsidian transition hover:bg-cyan"
-              >
-                <ExternalLink className="h-4 w-4" />
-                Live Demo
-              </a>
+              {project.github ? (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-white transition hover:border-cyan/40"
+                >
+                  <GitHubIcon className="h-4 w-4" />
+                  GitHub
+                </a>
+              ) : null}
+              {project.live ? (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-obsidian transition hover:bg-cyan"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Live Demo
+                </a>
+              ) : null}
             </div>
           </motion.article>
         </motion.div>
