@@ -19,6 +19,36 @@ export const profile = {
 
 export const projects: Project[] = [
   {
+    id: "mantis",
+    title: "Mantis — Enterprise Multi-Agent Auditing System",
+    tag: "Multi-Agent Systems • Production",
+    summary:
+      "Production-grade multi-agent document auditing platform that cross-checks contracts, invoices, and procurement policies for financial discrepancies, enforcing deterministic citation verification against source PDF pages to eliminate LLM hallucinations.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Pydantic v2",
+      "PyMuPDF",
+      "SQLite",
+      "Docker",
+      "GitHub Actions",
+      "Groq",
+    ],
+    focus:
+      "Multi-agent orchestration, deterministic citation verification, observability, and production hardening",
+    github: "https://github.com/sai-nithin-battu/mantis",
+    live: "https://mantis-laoq.onrender.com/",
+    featured: true,
+    status: "live",
+    problem:
+      "Finance teams receive contracts, invoices, and procurement policies as separate PDFs. Rates, payment terms, and fees can drift between them, and a model that only summarises the pack can invent a quote. Hallucinated citations are a production failure: a discrepancy should be verified only when its quote is actually on the named source page.",
+    architecture:
+      "A LangGraph multi-agent pipeline runs Extract → Audit → Deterministic Verifier with Pydantic v2 data contracts. The extractor and auditor call Groq and fall back automatically if the primary model cannot be reached; the verifier is ordinary Python — no model — so every citation is checked against the source PDF page (PyMuPDF) before a finding is marked verified. FastAPI exposes the desk and audit APIs, and a built-in SQLite observability layer tracks audit latency, citation verification rates, and historical runs.",
+    evaluation:
+      "The platform is hardened for production with 15 offline pytest unit and integration tests, non-root Docker containerisation, and GitHub Actions CI that does not require an API key. Evaluation centres on citation faithfulness, verification rate, and operational reliability: latency traces, historical audit records, and a risk score emitted only after quotes survive deterministic page checks.",
+  },
+  {
     id: "deepfake",
     title: "Deepfake Detection for Platform Integrity",
     tag: "Computer Vision • Research Ethics Cleared",
@@ -34,7 +64,6 @@ export const projects: Project[] = [
     focus:
       "Model fine-tuning, cross-dataset generalisation, rigorous evaluation metrics, and Responsible AI governance",
     github: "https://github.com/sai-nithin-battu/MSc-Deepfake-Detection",
-    featured: true,
     status: "research",
     problem:
       "Synthetic media is now cheap to produce and hard to trust. Content platforms need detection systems that hold up under compression, identity variation, and distribution shift — not just leaderboard scores on a single dataset. The research question is whether fine-tuned vision models can generalise well enough to support real moderation and platform-integrity workflows.",
@@ -68,30 +97,6 @@ export const projects: Project[] = [
       "Careero is a full-stack FastAPI application on Vercel, using the Google Gemini API, Google OAuth 2.0, and SQLite. Bramhi, a culturally grounded AI mentor, returns structured career guidance; a struggle-to-story matcher adds multi-voice audio narration. Sample student profiles sit alongside a recruiter/school access-code gate so guests can explore the product while quota-controlled sessions reach the live mentor.",
     evaluation:
       "Success is judged by conversational quality, schema reliability of structured outputs, and whether students can explore pathways without a recruiter standing over them. Google OAuth and the access-code gate bound cost and abuse, while the Vercel deployment keeps the product reachable for school and recruiter previews.",
-  },
-  {
-    id: "audit-agents",
-    title: "Enterprise Multi-Agent Auditing System",
-    tag: "Multi-Agent Systems • In Development",
-    summary:
-      "Production-oriented multi-agent architecture designed to autonomously ingest, cross-check, and audit 100+ enterprise documents with reliability guardrails.",
-    stack: [
-      "Python",
-      "LangChain / LlamaIndex",
-      "Vector Databases",
-      "FastAPI",
-      "Docker",
-      "AWS",
-    ],
-    focus:
-      "Scalable RAG, backend API engineering, containerisation, and LLMOps observability",
-    status: "building",
-    problem:
-      "Enterprise audits stall when evidence lives across 100+ documents that no single analyst can cross-check consistently. Hallucinated citations and silent misses are unacceptable, so the system has to retrieve, compare, and flag contradictions with explicit reliability guardrails rather than a single unconstrained chat completion.",
-    architecture:
-      "A multi-agent graph ingests document corpora, embeds them into a vector store, and delegates retrieval, cross-checking, and audit-writing to specialised agents. A FastAPI service exposes the workflow; Docker packages it for repeatable environments; AWS hosts the production path. LangChain / LlamaIndex orchestrate RAG while the API boundary keeps model I/O observable.",
-    evaluation:
-      "The design is evaluated on citation faithfulness, contradiction recall, and operational reliability: containerised deploys, API latency, and LLMOps traces that show which agent failed and why. Guardrails bound tool use and require grounded excerpts before an audit finding is emitted.",
   },
 ];
 
