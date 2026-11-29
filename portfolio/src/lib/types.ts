@@ -5,6 +5,7 @@ export type Project = {
   summary: string;
   stack: string[];
   focus: string;
+  highlights?: { title: string; detail: string }[];
   github?: string;
   live?: string;
   problem: string;

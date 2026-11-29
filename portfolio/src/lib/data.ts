@@ -20,33 +20,51 @@ export const profile = {
 export const projects: Project[] = [
   {
     id: "mantis",
-    title: "Mantis — Enterprise Multi-Agent Auditing System",
+    title: "Mantis — Enterprise Multi-Agent Financial Auditing System",
     tag: "Multi-Agent Systems • Production",
     summary:
-      "Production-grade multi-agent document auditing platform that cross-checks contracts, invoices, and procurement policies for financial discrepancies, enforcing deterministic citation verification against source PDF pages to eliminate LLM hallucinations.",
+      "Containerised multi-agent auditing platform that cross-checks vendor contracts, invoices, and procurement policies for overcharges and policy breaches, combining deterministic citation verification, vector policy retrieval, and prompt-injection defence.",
     stack: [
       "Python",
       "FastAPI",
       "LangGraph",
+      "LlamaIndex",
+      "Pinecone",
       "Pydantic v2",
-      "PyMuPDF",
-      "SQLite",
       "Docker",
       "GitHub Actions",
-      "Groq",
+      "Terraform",
+      "AWS",
     ],
     focus:
-      "Multi-agent orchestration, deterministic citation verification, observability, and production hardening",
+      "Full-document parsing, policy RAG, deterministic citation verification, prompt-injection defence, and AWS Terraform IaC",
+    highlights: [
+      {
+        title: "Full-Document Parsing & Policy RAG",
+        detail:
+          "Full-page PyMuPDF parsing (keeping contract and invoice pricing tables intact) paired with LlamaIndex, FastEmbed, and Pinecone vector retrieval for governing policy clauses, orchestrated via LangGraph and Pydantic v2.",
+      },
+      {
+        title: "Benchmarked Reliability & Security",
+        detail:
+          "Achieved 88.9% F1 (100% Recall, 80.0% Precision, 0.0% hallucinated citations) on live labelled audit packs; detected 3/3 adversarial indirect prompt-injection test cases (hidden instruction overrides in vendor invoices) without suppressing financial discrepancies.",
+      },
+      {
+        title: "Local Scale & Cloud IaC",
+        detail:
+          "Benchmarked 55.92 docs/s local pipeline throughput at 100 documents (PDF parsing, FastEmbed indexing, and LangGraph orchestration at concurrency 8 with a 15 ms simulated LLM delay). Includes 25/25 pytest tests, GitHub Actions CI, non-root Docker container deployed live on Render, and AWS infrastructure defined using Terraform (ECS Fargate, S3, CloudWatch).",
+      },
+    ],
     github: "https://github.com/sai-nithin-battu/mantis",
     live: "https://mantis-laoq.onrender.com/",
     featured: true,
     status: "live",
     problem:
-      "Finance teams receive contracts, invoices, and procurement policies as separate PDFs. Rates, payment terms, and fees can drift between them, and a model that only summarises the pack can invent a quote. Hallucinated citations are a production failure: a discrepancy should be verified only when its quote is actually on the named source page.",
+      "Vendor contracts, invoices, and procurement policies must be cross-checked for overcharges and policy breaches. Findings need deterministic citation verification, vector policy retrieval, and prompt-injection defence rather than an unverified model summary.",
     architecture:
-      "A LangGraph multi-agent pipeline runs Extract → Audit → Deterministic Verifier with Pydantic v2 data contracts. The extractor and auditor call Groq and fall back automatically if the primary model cannot be reached; the verifier is ordinary Python — no model — so every citation is checked against the source PDF page (PyMuPDF) before a finding is marked verified. FastAPI exposes the desk and audit APIs, and a built-in SQLite observability layer tracks audit latency, citation verification rates, and historical runs.",
+      "Full-Document Parsing & Policy RAG: Full-page PyMuPDF parsing (keeping contract and invoice pricing tables intact) paired with LlamaIndex, FastEmbed, and Pinecone vector retrieval for governing policy clauses, orchestrated via LangGraph and Pydantic v2.",
     evaluation:
-      "The platform is hardened for production with 15 offline pytest unit and integration tests, non-root Docker containerisation, and GitHub Actions CI that does not require an API key. Evaluation centres on citation faithfulness, verification rate, and operational reliability: latency traces, historical audit records, and a risk score emitted only after quotes survive deterministic page checks.",
+      "Benchmarked Reliability & Security: Achieved 88.9% F1 (100% Recall, 80.0% Precision, 0.0% hallucinated citations) on live labelled audit packs; detected 3/3 adversarial indirect prompt-injection test cases (hidden instruction overrides in vendor invoices) without suppressing financial discrepancies. Local Scale & Cloud IaC: Benchmarked 55.92 docs/s local pipeline throughput at 100 documents (PDF parsing, FastEmbed indexing, and LangGraph orchestration at concurrency 8 with a 15 ms simulated LLM delay). Includes 25/25 pytest tests, GitHub Actions CI, non-root Docker container deployed live on Render, and AWS infrastructure defined using Terraform (ECS Fargate, S3, CloudWatch).",
   },
   {
     id: "deepfake",

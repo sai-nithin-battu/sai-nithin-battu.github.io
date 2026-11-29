@@ -43,9 +43,22 @@ function ProjectCard({
             <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
               {project.summary}
             </p>
+            {featured && project.highlights?.length ? (
+              <ul className="mt-5 max-w-3xl space-y-3">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item.title}
+                    className="text-sm leading-6 text-muted"
+                  >
+                    <span className="text-white/85">{item.title}:</span>{" "}
+                    {item.detail}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
-            {project.stack.slice(0, featured ? 5 : 4).map((item) => (
+            {(featured ? project.stack : project.stack.slice(0, 4)).map((item) => (
               <span
                 key={item}
                 className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-white/80"
