@@ -3,7 +3,7 @@
 import type { Project } from "@/lib/types";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
-import { GitHubIcon } from "./SocialIcons";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { useEffect } from "react";
 
 export default function ProjectModal({
@@ -63,6 +63,11 @@ export default function ProjectModal({
                   {project.title}
                 </h3>
                 <p className="mt-2 font-mono text-xs text-muted">{project.tag}</p>
+                {project.statusLabel ? (
+                  <p className="mt-1 font-mono text-xs text-muted">
+                    {project.statusLabel}
+                  </p>
+                ) : null}
               </div>
               <button
                 type="button"
@@ -75,17 +80,20 @@ export default function ProjectModal({
             </div>
 
             <ol className="mt-8 space-y-6">
-              {[
-                { label: "Problem", body: project.problem },
-                { label: "Architecture", body: project.architecture },
-                {
-                  label: "Evaluation & Governance",
-                  body: project.evaluation,
-                },
-              ].map((section, index) => (
+              {(project.caseStudy?.length
+                ? project.caseStudy
+                : [
+                    { label: "Problem", body: project.problem },
+                    { label: "Architecture", body: project.architecture },
+                    {
+                      label: "Evaluation & Governance",
+                      body: project.evaluation,
+                    },
+                  ]
+              ).map((section, index) => (
                 <li key={section.label}>
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-indigo">
-                    0{index + 1} — {section.label}
+                    {String(index + 1).padStart(2, "0")} — {section.label}
                   </p>
                   <p className="mt-2 text-sm leading-7 text-muted">{section.body}</p>
                 </li>
@@ -111,18 +119,48 @@ export default function ProjectModal({
               </p>
             </div>
 
+            {project.placeholders?.length ? (
+              <div className="mt-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  Screenshots
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {project.placeholders.map((caption) => (
+                    <div
+                      key={caption}
+                      className="flex min-h-[88px] items-center justify-center rounded-2xl border border-dashed border-white/10 bg-white/[0.03] px-4 py-6 text-center"
+                    >
+                      <p className="font-mono text-[11px] leading-5 text-muted">
+                        {caption}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
             <div className="mt-8 flex flex-wrap gap-3">
-              {project.github ? (
+              {(project.links?.length
+                ? project.links
+                : project.github
+                  ? [{ label: "GitHub", href: project.github }]
+                  : []
+              ).map((link) => (
                 <a
-                  href={project.github}
+                  key={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  href={link.href}
                   className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-white transition hover:border-cyan/40"
                 >
-                  <GitHubIcon className="h-4 w-4" />
-                  GitHub
+                  {link.label === "LinkedIn" ? (
+                    <LinkedInIcon className="h-4 w-4" />
+                  ) : (
+                    <GitHubIcon className="h-4 w-4" />
+                  )}
+                  {link.label}
                 </a>
-              ) : null}
+              ))}
               {project.live ? (
                 <a
                   href={project.live}

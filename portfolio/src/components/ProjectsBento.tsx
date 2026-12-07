@@ -40,6 +40,11 @@ function ProjectCard({
             <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white">
               {project.title}
             </h3>
+            {project.statusLabel ? (
+              <p className="mt-2 font-mono text-xs text-muted">
+                {project.statusLabel}
+              </p>
+            ) : null}
             <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
               {project.summary}
             </p>

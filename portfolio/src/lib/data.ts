@@ -20,51 +20,121 @@ export const profile = {
 export const projects: Project[] = [
   {
     id: "mantis",
-    title: "Mantis — Enterprise Multi-Agent Financial Auditing System",
-    tag: "Multi-Agent Systems • Production",
+    title: "Mantis — Multi-Agent Financial Auditing System",
+    tag: "Generative AI · Agentic Systems · LLMOps",
+    statusLabel: "Published Engineering Preview — v2.0.0-preview.2",
     summary:
-      "Containerised multi-agent auditing platform that cross-checks vendor contracts, invoices, and procurement policies for overcharges and policy breaches, combining deterministic citation verification, vector policy retrieval, and prompt-injection defence.",
+      "Engineered a multi-agent financial auditing system that identifies discrepancies across supplier invoices, contracts and procurement policies. Combines audit-scoped RAG, LangGraph orchestration and deterministic financial verification to produce traceable findings. Supports persistent audit jobs, human review, MCP integration, automated recovery and operational observability.",
     stack: [
       "Python",
       "FastAPI",
       "LangGraph",
+      "Groq",
       "LlamaIndex",
-      "Pinecone",
-      "Pydantic v2",
+      "FastEmbed",
+      "PostgreSQL",
+      "SQLite",
+      "MCP",
+      "n8n",
+      "OpenTelemetry",
       "Docker",
       "GitHub Actions",
       "Terraform",
-      "AWS",
     ],
     focus:
-      "Full-document parsing, policy RAG, deterministic citation verification, prompt-injection defence, and AWS Terraform IaC",
+      "Audit-scoped RAG, LangGraph orchestration, Decimal verification, persistent jobs, and explicit incomplete, failed and degraded states",
     highlights: [
       {
-        title: "Full-Document Parsing & Policy RAG",
-        detail:
-          "Full-page PyMuPDF parsing (keeping contract and invoice pricing tables intact) paired with LlamaIndex, FastEmbed, and Pinecone vector retrieval for governing policy clauses, orchestrated via LangGraph and Pydantic v2.",
+        title: "Tests",
+        detail: "228 passing tests across local test selections.",
       },
       {
-        title: "Benchmarked Reliability & Security",
+        title: "Live validation",
         detail:
-          "Achieved 88.9% F1 (100% Recall, 80.0% Precision, 0.0% hallucinated citations) on live labelled audit packs; detected 3/3 adversarial indirect prompt-injection test cases (hidden instruction overrides in vendor invoices) without suppressing financial discrepancies.",
+          "7/7 synthetic live validation cases passed on the first attempt.",
       },
       {
-        title: "Local Scale & Cloud IaC",
+        title: "Latency",
+        detail: "1.75 seconds average live audit latency.",
+      },
+      {
+        title: "Verified discrepancy",
         detail:
-          "Benchmarked 55.92 docs/s local pipeline throughput at 100 documents (PDF parsing, FastEmbed indexing, and LangGraph orchestration at concurrency 8 with a 15 ms simulated LLM delay). Includes 25/25 pytest tests, GitHub Actions CI, non-root Docker container deployed live on Render, and AWS infrastructure defined using Terraform (ECS Fargate, S3, CloudWatch).",
+          "£400 verified financial discrepancy in a synthetic multi-invoice audit.",
       },
     ],
     github: "https://github.com/sai-nithin-battu/mantis",
     live: "https://mantis-laoq.onrender.com/",
+    links: [
+      {
+        label: "Source",
+        href: "https://github.com/sai-nithin-battu/mantis",
+      },
+      {
+        label: "Latest Release",
+        href: "https://github.com/sai-nithin-battu/mantis/releases/tag/v2.0.0-preview.2",
+      },
+      {
+        label: "CI",
+        href: "https://github.com/sai-nithin-battu/mantis/actions/runs/47752453042",
+      },
+      {
+        label: "LinkedIn",
+        href: "https://lnkd.in/p/eFbn-EUW",
+      },
+    ],
+    placeholders: [
+      "£400 audit",
+      "Architecture",
+      "GitHub release",
+      "CI",
+    ],
     featured: true,
     status: "live",
     problem:
-      "Vendor contracts, invoices, and procurement policies must be cross-checked for overcharges and policy breaches. Findings need deterministic citation verification, vector policy retrieval, and prompt-injection defence rather than an unverified model summary.",
+      "A reviewer comparing supplier invoices with contracts and procurement policies can miss a rate difference, or can trust a model summary whose citation is not on the page. Findings need a traceable evidence path, not an unverified narrative.",
     architecture:
-      "Full-Document Parsing & Policy RAG: Full-page PyMuPDF parsing (keeping contract and invoice pricing tables intact) paired with LlamaIndex, FastEmbed, and Pinecone vector retrieval for governing policy clauses, orchestrated via LangGraph and Pydantic v2.",
+      "FastAPI serves a desk and a job API. LangGraph runs extract, audit, verify and review as a fixed workflow — the model does not choose the next node. Policy retrieval is scoped to the current audit. SQLite is the default store; PostgreSQL 16 was tested locally for jobs. Groq stays behind an explicit switch. MCP is a stdio reader for one authorised audit.",
     evaluation:
-      "Benchmarked Reliability & Security: Achieved 88.9% F1 (100% Recall, 80.0% Precision, 0.0% hallucinated citations) on live labelled audit packs; detected 3/3 adversarial indirect prompt-injection test cases (hidden instruction overrides in vendor invoices) without suppressing financial discrepancies. Local Scale & Cloud IaC: Benchmarked 55.92 docs/s local pipeline throughput at 100 documents (PDF parsing, FastEmbed indexing, and LangGraph orchestration at concurrency 8 with a 15 ms simulated LLM delay). Includes 25/25 pytest tests, GitHub Actions CI, non-root Docker container deployed live on Render, and AWS infrastructure defined using Terraform (ECS Fargate, S3, CloudWatch).",
+      "Live evaluation used seven synthetic development cases on Groq openai/gpt-oss-120b. All seven passed on the first attempt. That is not an independent evaluation. Average live audit latency was 1.75 seconds. A synthetic two-invoice audit confirmed a £400 discrepancy. Local test selections recorded 228 passing tests. Additional expenditure was £0.",
+    caseStudy: [
+      {
+        label: "Business problem",
+        body: "A reviewer comparing supplier invoices with contracts and procurement policies can miss a rate difference, or can trust a model summary whose citation is not on the page. Findings need a traceable evidence path, not an unverified narrative.",
+      },
+      {
+        label: "System architecture",
+        body: "FastAPI serves a desk and a job API. LangGraph runs extract, audit, verify and review as a fixed workflow — the model does not choose the next node. Policy retrieval is scoped to the current audit. SQLite is the default store; PostgreSQL 16 was tested locally for jobs. Groq stays behind an explicit switch. MCP is a stdio reader for one authorised audit.",
+      },
+      {
+        label: "AI engineering lifecycle",
+        body: "Rules and prompts were developed against an unsigned development set, so those scores stay provisional. The held-out split was not executed. Hosted inference is off unless an allowlisted Groq model is switched on. Prompt versions are checksummed. Live evaluation used seven synthetic development cases on the first pass.",
+      },
+      {
+        label: "Deterministic financial verification",
+        body: "The model may name fields and pages. Confirmed sterling amounts come from Decimal arithmetic, rounded half-up to pence. A quote must appear on the named page with the claimed amount. Conflicting rates stay in review. The same £200 gap on two invoices confirms £400 in total.",
+      },
+      {
+        label: "Security and reliability",
+        body: "Uploads are size-limited and document text is treated as untrusted. Network mode uses one shared bearer token — not per-user identity and not tenant isolation. Jobs use content-hash idempotency, leases and fencing; delivery is at-least-once. Checkpoints are versioned JSON with a checksum; pickle files are refused.",
+      },
+      {
+        label: "Live evaluation results",
+        body: "Live evaluation used seven synthetic development cases on Groq openai/gpt-oss-120b. All seven passed on the first attempt. That is not an independent evaluation. Average live audit latency was 1.75 seconds. A synthetic two-invoice audit confirmed a £400 discrepancy. Local test selections recorded 228 passing tests. Additional expenditure was £0.",
+      },
+      {
+        label: "Engineering challenges and solutions",
+        body: "A failed LLM request was initially interpreted as a clean audit. Explicit incomplete, failed and degraded workflow states now stop a missing or refused model response from looking like a clean bill of health. Per-audit retrieval closed cross-audit clause leaks. Only citation-checked, calculator-confirmed findings change the rule-checked risk score.",
+      },
+      {
+        label: "Deployment and infrastructure",
+        body: "A live desk is published on Render. A non-root Docker image was built locally and was not published. GitHub Actions runs the CI workflow. Azure Terraform validated with terraform validate; it was not applied, and the application has no blob-storage adapter. n8n was exercised locally against Compose; it does not send email or move money.",
+      },
+      {
+        label: "Current limitations",
+        body: "This is a published engineering preview, not a production system. It has no independent evaluation, no enterprise adoption, and no real financial savings. Azure is not deployed. Held-out labels are unsigned and unexecuted. SQLite supports one writer. OpenTelemetry spans stay in memory; no collector is configured.",
+      },
+    ],
   },
   {
     id: "deepfake",

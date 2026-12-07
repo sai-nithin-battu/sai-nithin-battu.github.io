@@ -1,3 +1,8 @@
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -8,11 +13,15 @@ export type Project = {
   highlights?: { title: string; detail: string }[];
   github?: string;
   live?: string;
+  links?: ProjectLink[];
+  caseStudy?: { label: string; body: string }[];
+  placeholders?: string[];
   problem: string;
   architecture: string;
   evaluation: string;
   featured?: boolean;
   status?: "live" | "research" | "building";
+  statusLabel?: string;
 };
 
 export type ExperienceRole = {
