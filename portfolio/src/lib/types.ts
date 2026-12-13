@@ -37,3 +37,30 @@ export type SkillGroup = {
   title: string;
   items: string[];
 };
+
+export type CredentialKind = "certification" | "course" | "internship";
+
+export type Credential = {
+  id: string;
+  title: string;
+  issuer: string;
+  org: string;
+  date?: string;
+  kind: CredentialKind;
+  category: string;
+  topics?: string[];
+  credentialId?: string;
+  verifyUrl?: string;
+  logo: string;
+  logoInvert?: boolean;
+  logoOnLight?: boolean;
+  note?: string;
+};
+
+export type CredentialGroup = {
+  org: string;
+  logo: string;
+  logoInvert?: boolean;
+  logoOnLight?: boolean;
+  items: Credential[];
+};

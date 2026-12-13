@@ -1,4 +1,9 @@
-import type { ExperienceRole, Project, SkillGroup } from "./types";
+import type {
+  CredentialGroup,
+  ExperienceRole,
+  Project,
+  SkillGroup,
+} from "./types";
 
 export const profile = {
   name: "Sai Nithin Battu",
@@ -22,119 +27,32 @@ export const projects: Project[] = [
     id: "mantis",
     title: "Mantis — Multi-Agent Financial Auditing System",
     tag: "Generative AI · Agentic Systems · LLMOps",
-    statusLabel: "Published Engineering Preview — v2.0.0-preview.2",
+    statusLabel: "Restricted public demo — V2.0 frozen",
     summary:
-      "Engineered a multi-agent financial auditing system that identifies discrepancies across supplier invoices, contracts and procurement policies. Combines audit-scoped RAG, LangGraph orchestration and deterministic financial verification to produce traceable findings. Supports persistent audit jobs, human review, MCP integration, automated recovery and operational observability.",
+      "A financial-audit desk that compares synthetic supplier invoices with contracts and procurement policies, and confirms a sterling loss only when a closed rule, a Decimal calculation, and a quote on the named page all agree.",
     stack: [
       "Python",
       "FastAPI",
       "LangGraph",
-      "Groq",
-      "LlamaIndex",
-      "FastEmbed",
-      "PostgreSQL",
+      "PyMuPDF",
       "SQLite",
-      "MCP",
-      "n8n",
-      "OpenTelemetry",
       "Docker",
       "GitHub Actions",
       "Terraform",
     ],
     focus:
-      "Audit-scoped RAG, LangGraph orchestration, Decimal verification, persistent jobs, and explicit incomplete, failed and degraded states",
-    highlights: [
-      {
-        title: "Tests",
-        detail: "228 passing tests across local test selections.",
-      },
-      {
-        title: "Live validation",
-        detail:
-          "7/7 synthetic live validation cases passed on the first attempt.",
-      },
-      {
-        title: "Latency",
-        detail: "1.75 seconds average live audit latency.",
-      },
-      {
-        title: "Verified discrepancy",
-        detail:
-          "£400 verified financial discrepancy in a synthetic multi-invoice audit.",
-      },
-    ],
-    github: "https://github.com/sai-nithin-battu/mantis",
-    live: "https://mantis-laoq.onrender.com/",
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/sai-nithin-battu/mantis",
-      },
-      {
-        label: "Latest Release",
-        href: "https://github.com/sai-nithin-battu/mantis/releases/tag/v2.0.0-preview.2",
-      },
-      {
-        label: "CI",
-        href: "https://github.com/sai-nithin-battu/mantis/actions/runs/47752453042",
-      },
-      {
-        label: "LinkedIn",
-        href: "https://lnkd.in/p/eFbn-EUW",
-      },
-    ],
-    placeholders: [
-      "£400 audit",
-      "Architecture",
-      "GitHub release",
-      "CI",
-    ],
+      "Audit-scoped retrieval, LangGraph orchestration, Decimal verification, and a restricted Azure public demo",
+    github:
+      "https://github.com/sai-nithin-battu/mantis/tree/fix/v2-render-deployment",
+    live: "https://mantis-v2.nicesea-55858031.germanywestcentral.azurecontainerapps.io",
     featured: true,
     status: "live",
     problem:
-      "A reviewer comparing supplier invoices with contracts and procurement policies can miss a rate difference, or can trust a model summary whose citation is not on the page. Findings need a traceable evidence path, not an unverified narrative.",
+      "A reviewer comparing a supplier invoice with a contract and a procurement policy can miss a rate difference, or can trust a model summary whose citation is not on the page. Findings need a traceable evidence path, not an unverified narrative.",
     architecture:
-      "FastAPI serves a desk and a job API. LangGraph runs extract, audit, verify and review as a fixed workflow — the model does not choose the next node. Policy retrieval is scoped to the current audit. SQLite is the default store; PostgreSQL 16 was tested locally for jobs. Groq stays behind an explicit switch. MCP is a stdio reader for one authorised audit.",
+      "The restricted V2 public demo is FastAPI behind Azure Container Apps HTTPS ingress, a LangGraph workflow, an offline rules reviewer, citation and Decimal checks, a per-audit lexical index, and ephemeral SQLite. Hosted inference is off.",
     evaluation:
-      "Live evaluation used seven synthetic development cases on Groq openai/gpt-oss-120b. All seven passed on the first attempt. That is not an independent evaluation. Average live audit latency was 1.75 seconds. A synthetic two-invoice audit confirmed a £400 discrepancy. Local test selections recorded 228 passing tests. Additional expenditure was £0.",
-    caseStudy: [
-      {
-        label: "Business problem",
-        body: "A reviewer comparing supplier invoices with contracts and procurement policies can miss a rate difference, or can trust a model summary whose citation is not on the page. Findings need a traceable evidence path, not an unverified narrative.",
-      },
-      {
-        label: "System architecture",
-        body: "FastAPI serves a desk and a job API. LangGraph runs extract, audit, verify and review as a fixed workflow — the model does not choose the next node. Policy retrieval is scoped to the current audit. SQLite is the default store; PostgreSQL 16 was tested locally for jobs. Groq stays behind an explicit switch. MCP is a stdio reader for one authorised audit.",
-      },
-      {
-        label: "AI engineering lifecycle",
-        body: "Rules and prompts were developed against an unsigned development set, so those scores stay provisional. The held-out split was not executed. Hosted inference is off unless an allowlisted Groq model is switched on. Prompt versions are checksummed. Live evaluation used seven synthetic development cases on the first pass.",
-      },
-      {
-        label: "Deterministic financial verification",
-        body: "The model may name fields and pages. Confirmed sterling amounts come from Decimal arithmetic, rounded half-up to pence. A quote must appear on the named page with the claimed amount. Conflicting rates stay in review. The same £200 gap on two invoices confirms £400 in total.",
-      },
-      {
-        label: "Security and reliability",
-        body: "Uploads are size-limited and document text is treated as untrusted. Network mode uses one shared bearer token — not per-user identity and not tenant isolation. Jobs use content-hash idempotency, leases and fencing; delivery is at-least-once. Checkpoints are versioned JSON with a checksum; pickle files are refused.",
-      },
-      {
-        label: "Live evaluation results",
-        body: "Live evaluation used seven synthetic development cases on Groq openai/gpt-oss-120b. All seven passed on the first attempt. That is not an independent evaluation. Average live audit latency was 1.75 seconds. A synthetic two-invoice audit confirmed a £400 discrepancy. Local test selections recorded 228 passing tests. Additional expenditure was £0.",
-      },
-      {
-        label: "Engineering challenges and solutions",
-        body: "A failed LLM request was initially interpreted as a clean audit. Explicit incomplete, failed and degraded workflow states now stop a missing or refused model response from looking like a clean bill of health. Per-audit retrieval closed cross-audit clause leaks. Only citation-checked, calculator-confirmed findings change the rule-checked risk score.",
-      },
-      {
-        label: "Deployment and infrastructure",
-        body: "A live desk is published on Render. A non-root Docker image was built locally and was not published. GitHub Actions runs the CI workflow. Azure Terraform validated with terraform validate; it was not applied, and the application has no blob-storage adapter. n8n was exercised locally against Compose; it does not send email or move money.",
-      },
-      {
-        label: "Current limitations",
-        body: "This is a published engineering preview, not a production system. It has no independent evaluation, no enterprise adoption, and no real financial savings. Azure is not deployed. Held-out labels are unsigned and unexecuted. SQLite supports one writer. OpenTelemetry spans stay in memory; no collector is configured.",
-      },
-    ],
+      "GitHub Actions run 49045607810 succeeded with 225 passed, 3 skipped and 26 deselected. Embedding tests were not executed. Historical V1 scores remain in BENCHMARKS.md and are not V2 results.",
   },
   {
     id: "deepfake",
@@ -265,7 +183,119 @@ export const education = [
   },
 ];
 
-export const certifications = [
-  "AWS Certified AI Practitioner",
-  "Anthropic Academy (Claude with Amazon Bedrock)",
+export const credentialGroups: CredentialGroup[] = [
+  {
+    org: "Amazon Web Services",
+    logo: "/logos/aws.svg",
+    items: [
+      {
+        id: "aws-ai-practitioner",
+        title: "AWS Certified AI Practitioner",
+        issuer: "Amazon Web Services",
+        org: "Amazon Web Services",
+        kind: "certification",
+        category: "Cloud and AI",
+        topics: ["AWS", "Generative AI"],
+        logo: "/logos/aws.svg",
+      },
+    ],
+  },
+  {
+    org: "Anthropic",
+    logo: "/logos/anthropic.svg",
+    logoInvert: true,
+    items: [
+      {
+        id: "anthropic-bedrock",
+        title: "Anthropic Academy (Claude with Amazon Bedrock)",
+        issuer: "Anthropic Academy",
+        org: "Anthropic",
+        kind: "course",
+        category: "AI Engineering",
+        topics: ["Claude", "Amazon Bedrock"],
+        logo: "/logos/anthropic.svg",
+        logoInvert: true,
+        note: "Academy course. Not a professional Anthropic certification.",
+      },
+      {
+        id: "claude-mcp-intro",
+        title: "Introduction to Model Context Protocol",
+        issuer: "Anthropic",
+        org: "Anthropic",
+        date: "Dec 2026",
+        kind: "course",
+        category: "AI Engineering",
+        topics: ["MCP"],
+        credentialId: "0f1394cbcd0b18cacd640fc844bee3ed",
+        verifyUrl:
+          "https://academy.claude.com/verify/0f1394cbcd0b18cacd640fc844bee3ed",
+        logo: "/logos/anthropic.svg",
+        logoInvert: true,
+        note: "Claude Academy course. Not a professional Anthropic certification.",
+      },
+      {
+        id: "claude-mcp-advanced",
+        title: "Model Context Protocol: Advanced topics",
+        issuer: "Anthropic",
+        org: "Anthropic",
+        date: "Dec 2026",
+        kind: "course",
+        category: "AI Engineering",
+        topics: ["MCP"],
+        credentialId: "2cc11406659221d97d87a278d079faf5",
+        verifyUrl:
+          "https://academy.claude.com/verify/2cc11406659221d97d87a278d079faf5",
+        logo: "/logos/anthropic.svg",
+        logoInvert: true,
+        note: "Claude Academy course. Not a professional Anthropic certification.",
+      },
+    ],
+  },
+  {
+    org: "FlyRank AI",
+    logo: "/logos/flyrank.svg",
+    items: [
+      {
+        id: "flyrank-ai-fluency",
+        title: "FlyRank AI Internship — AI Fluency",
+        issuer: "FlyRank AI",
+        org: "FlyRank AI",
+        date: "Dec 2026",
+        kind: "internship",
+        category: "Professional Development",
+        topics: ["AI Agents", "Workflow Automation"],
+        credentialId: "FR-D11-D7B61-24B20",
+        verifyUrl:
+          "https://internship.flyrank.ai/verify/FR-D11-D7B61-24B20?first_name=Sai",
+        logo: "/logos/flyrank.svg",
+        note: "Internship credential.",
+      },
+    ],
+  },
+  {
+    org: "Simplilearn",
+    logo: "/logos/simplilearn.svg",
+    logoOnLight: true,
+    items: [
+      {
+        id: "simplilearn-k8s-intro",
+        title: "Introduction to Kubernetes",
+        issuer: "Simplilearn",
+        org: "Simplilearn",
+        date: "Dec 2026",
+        kind: "course",
+        category: "Cloud and DevOps",
+        topics: ["Kubernetes Fundamentals"],
+        credentialId: "11144346",
+        verifyUrl: "https://simpli-web.app.link/e/aQnbOej9J8b",
+        logo: "/logos/simplilearn.svg",
+        logoOnLight: true,
+        note: "Course completion. Not CKA or CKAD, and not a claim of production Kubernetes experience.",
+      },
+    ],
+  },
 ];
+
+export const certifications = credentialGroups.flatMap((group) =>
+  group.items.map((item) => item.title),
+);

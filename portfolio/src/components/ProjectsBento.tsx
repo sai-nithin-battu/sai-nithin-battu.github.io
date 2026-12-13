@@ -5,6 +5,7 @@ import type { Project } from "@/lib/types";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
+import MantisCaseStudy from "./MantisCaseStudy";
 import ProjectModal from "./ProjectModal";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
@@ -80,8 +81,7 @@ function ProjectCard({
 
 export default function ProjectsBento() {
   const [active, setActive] = useState<Project | null>(null);
-  const featured = projects[0];
-  const rest = projects.slice(1);
+  const rest = projects.filter((project) => project.id !== "mantis");
 
   return (
     <section id="projects" className="scroll-mt-24 px-6 py-24">
@@ -93,13 +93,10 @@ export default function ProjectsBento() {
             description="Interactive case studies spanning computer vision research, productised generative AI, and production-oriented multi-agent systems."
           />
         </Reveal>
+        <Reveal delay={0.05} className="mb-4">
+          <MantisCaseStudy />
+        </Reveal>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <ProjectCard
-            project={featured}
-            featured
-            onOpen={setActive}
-            delay={0.05}
-          />
           {rest.map((project, index) => (
             <ProjectCard
               key={project.id}
