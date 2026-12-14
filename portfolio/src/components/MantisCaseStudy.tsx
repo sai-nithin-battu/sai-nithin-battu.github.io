@@ -13,27 +13,57 @@ import {
   mantisVersions,
   type MantisVersion,
 } from "@/lib/mantis";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink, X } from "lucide-react";
 import { useId, useState } from "react";
 import { GitHubIcon } from "./SocialIcons";
 
-export default function MantisCaseStudy() {
+function stopCardClick(event: React.SyntheticEvent) {
+  event.stopPropagation();
+}
+
+export default function MantisCaseStudy({
+  embedded = false,
+  onClose,
+}: {
+  embedded?: boolean;
+  onClose?: () => void;
+}) {
   const [version, setVersion] = useState<MantisVersion>("v2");
   const [limitationsOpen, setLimitationsOpen] = useState(false);
   const limitationsId = useId();
   const current = mantisVersions[version];
+  const Root = embedded ? "div" : "article";
 
   return (
-    <article
-      id="mantis"
-      className="rounded-3xl border border-white/10 bg-card p-6 sm:p-8"
+    <Root
+      id={embedded ? undefined : "mantis"}
+      className={
+        embedded
+          ? "p-6 sm:p-8"
+          : "rounded-3xl border border-white/10 bg-card p-6 sm:p-8"
+      }
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
-            {mantisMeta.tag}
-          </p>
-          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <div className="flex items-start justify-between gap-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
+              {mantisMeta.tag}
+            </p>
+            {onClose ? (
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-muted transition hover:border-white/30 hover:text-white lg:hidden"
+                aria-label="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            ) : null}
+          </div>
+          <h3
+            id={embedded ? "case-study-title" : undefined}
+            className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+          >
             {mantisMeta.title}
           </h3>
           <p className="mt-2 font-mono text-xs text-muted">
@@ -48,35 +78,52 @@ export default function MantisCaseStudy() {
           </p>
         </div>
 
-        <div
-          className="inline-flex shrink-0 self-start rounded-full border border-white/10 bg-white/5 p-1"
-          role="tablist"
-          aria-label="Mantis version"
-        >
-          {(["v2", "v1"] as const).map((id) => {
-            const selected = version === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setVersion(id)}
-                className={`rounded-full px-4 py-1.5 font-mono text-xs tracking-wide transition ${
-                  selected
-                    ? "bg-white text-obsidian"
-                    : "text-muted hover:text-white"
-                }`}
-              >
-                {mantisVersions[id].label}
-                {id === "v2" ? (
-                  <span className="ml-2 hidden text-[10px] uppercase tracking-[0.12em] sm:inline">
-                    Primary
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
+        <div className="flex shrink-0 items-start gap-2 self-start">
+          <div
+            className="inline-flex rounded-full border border-white/10 bg-white/5 p-1"
+            role="tablist"
+            aria-label="Mantis version"
+            onClick={stopCardClick}
+            onPointerDown={stopCardClick}
+          >
+            {(["v2", "v1"] as const).map((id) => {
+              const selected = version === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setVersion(id);
+                  }}
+                  className={`rounded-full px-4 py-1.5 font-mono text-xs tracking-wide transition ${
+                    selected
+                      ? "bg-white text-obsidian"
+                      : "text-muted hover:text-white"
+                  }`}
+                >
+                  {mantisVersions[id].label}
+                  {id === "v2" ? (
+                    <span className="ml-2 hidden text-[10px] uppercase tracking-[0.12em] sm:inline">
+                      Primary
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+          {onClose ? (
+            <button
+              type="button"
+              onClick={onClose}
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-muted transition hover:border-white/30 hover:text-white lg:inline-flex"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -185,7 +232,11 @@ export default function MantisCaseStudy() {
           type="button"
           aria-expanded={limitationsOpen}
           aria-controls={limitationsId}
-          onClick={() => setLimitationsOpen((open) => !open)}
+          onClick={(event) => {
+            event.stopPropagation();
+            setLimitationsOpen((open) => !open);
+          }}
+          onPointerDown={stopCardClick}
           className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
         >
           <span>
@@ -247,6 +298,8 @@ export default function MantisCaseStudy() {
           href={current.live.href}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={stopCardClick}
+          onPointerDown={stopCardClick}
           className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-obsidian transition hover:bg-cyan"
         >
           <ExternalLink className="h-4 w-4" />
@@ -256,6 +309,8 @@ export default function MantisCaseStudy() {
           href={current.source.href}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={stopCardClick}
+          onPointerDown={stopCardClick}
           className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-white transition hover:border-cyan/40"
         >
           <GitHubIcon className="h-4 w-4" />
@@ -279,6 +334,8 @@ export default function MantisCaseStudy() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={stopCardClick}
+                onPointerDown={stopCardClick}
                 className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-white transition hover:border-cyan/40"
               >
                 {link.icon === "live" ? (
@@ -296,6 +353,8 @@ export default function MantisCaseStudy() {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={stopCardClick}
+            onPointerDown={stopCardClick}
             className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm text-white transition hover:border-cyan/40"
           >
             <GitHubIcon className="h-4 w-4" />
@@ -303,6 +362,6 @@ export default function MantisCaseStudy() {
           </a>
         ))}
       </div>
-    </article>
+    </Root>
   );
 }
